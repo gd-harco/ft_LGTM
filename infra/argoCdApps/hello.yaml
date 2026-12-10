@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: Hello-Kube
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gd-harco/ft_LGTM.git
+    targetRevision: main
+    path: infra/configFiles/hello    # ← le dossier avec gateway.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: app
