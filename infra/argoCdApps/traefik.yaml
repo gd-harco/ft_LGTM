@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io  # Nettoyage à la suppression
+spec:
+  project: default
+  sources:
+      - repoURL: https://traefik.github.io/charts
+        chart: traefik
+        targetRevision: v43.2.0
+        helm:
+          releaseName: traefik
+          valueFiles:
+            - $values/infra/configFiles/traefik/traefik-values.yaml
+      - repoURL: https://github.com/gd-harco/ft_LGTM.git
+        targetRevision: main
+        ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
