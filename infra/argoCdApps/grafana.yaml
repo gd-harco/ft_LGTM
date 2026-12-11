@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io  # Nettoyage à la suppression
+spec:
+  project: default
+  sources:
+      - repoURL: https://grafana.github.io/helm-charts
+        chart: grafana
+        targetRevision: 10.5.15
+        helm:
+          releaseName: grafana
+          valueFiles:
+            - $values/infra/configFiles/grafana/grafana-values.yaml
+      - repoURL: https://github.com/gd-harco/ft_LGTM.git
+        targetRevision: main
+        ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: obs
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
