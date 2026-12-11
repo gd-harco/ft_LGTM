@@ -18,6 +18,11 @@ spec:
       - repoURL: https://github.com/gd-harco/ft_LGTM.git
         targetRevision: main
         ref: values
+      - repoURL: https://github.com/gd-harco/ft_LGTM.git
+        targetRevision: main
+        path: infra/configFiles/grafana
+        directory:
+          include: grafana-httpRoute.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: obs
