@@ -13,6 +13,10 @@ ingressRoute:
     entryPoints:
       - web
 
+service:
+  spec:
+    type: NodePort
+
 # We will route with Gateway API instead.
 ingressClass:
   enabled: false
