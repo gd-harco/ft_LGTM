@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/gd-harco/ft_LGTM.git
     targetRevision: main
-    path: infra/configfile/gateway-api-crds
+    path: infra/configFiles/gateway-api-crds
   destination:
     name: in-cluster
   syncPolicy:
