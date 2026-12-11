@@ -30,6 +30,7 @@ providers:
     enabled: true
 
 gateway:
+  namespace: traefik
   listeners:
     web:
       namespacePolicy:
